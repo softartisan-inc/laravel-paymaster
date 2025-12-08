@@ -1,24 +1,30 @@
 {
-    "name": ":vendor_slug/:package_slug",
-    "description": ":package_description",
+    "name": "softartisan/laravel-paymaster",
+    "description": "A robust, agnostic billing and subscription engine for Laravel. Features polymorphic support for Users or Tenants, multi-provider handling, and built-in AI (MCP) integration.",
     "keywords": [
-        ":vendor_name",
+        "Softartisan",
         "laravel",
-        ":package_slug"
+        "laravel-paymaster"
     ],
-    "homepage": "https://github.com/:vendor_slug/:package_slug",
+    "homepage": "https://github.com/softartisan-inc/laravel-paymaster",
     "license": "MIT",
     "authors": [
         {
-            "name": ":author_name",
-            "email": "author@domain.com",
+            "name": "Henoc Djabia",
+            "email": "henoc35@gmail.com",
+            "role": "Developer"
+        },
+        {
+            "name": "Softartisan",
+            "email": "softartisan30@gmail.com",
             "role": "Developer"
         }
     ],
     "require": {
         "php": "^8.4",
-        "spatie/laravel-package-tools": "^1.16",
-        "illuminate/contracts": "^11.0||^12.0"
+        "illuminate/contracts": "^11.0||^12.0",
+        "phpro/grumphp": "^2.18",
+        "spatie/laravel-package-tools": "^1.16"
     },
     "require-dev": {
         "laravel/pint": "^1.14",
@@ -35,21 +41,22 @@
     },
     "autoload": {
         "psr-4": {
-            "VendorName\\Skeleton\\": "src/",
-            "VendorName\\Skeleton\\Database\\Factories\\": "database/factories/"
+            "Softartisan\\LaravelPaymaster\\": "src/",
+            "Softartisan\\LaravelPaymaster\\Database\\Factories\\": "database/factories/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "VendorName\\Skeleton\\Tests\\": "tests/",
+            "Softartisan\\LaravelPaymaster\\Tests\\": "tests/",
             "Workbench\\App\\": "workbench/app/"
         }
     },
     "scripts": {
         "post-autoload-dump": "@composer run prepare",
         "prepare": "@php vendor/bin/testbench package:discover --ansi",
-        "analyse": "vendor/bin/phpstan analyse",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=512M",
         "test": "vendor/bin/pest",
+        "test-cls": "vendor/bin/pest --colors=always",
         "test-coverage": "vendor/bin/pest --coverage",
         "format": "vendor/bin/pint"
     },
@@ -57,16 +64,17 @@
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,
+            "phpro/grumphp": true,
             "phpstan/extension-installer": true
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "VendorName\\Skeleton\\SkeletonServiceProvider"
+                "Softartisan\\LaravelPaymaster\\LaravelPaymasterServiceProvider"
             ],
             "aliases": {
-                "Skeleton": "VendorName\\Skeleton\\Facades\\Skeleton"
+                "LaravelPaymaster": "Softartisan\\LaravelPaymaster\\Facades\\LaravelPaymaster"
             }
         }
     },
