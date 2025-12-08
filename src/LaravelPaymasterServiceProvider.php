@@ -2,9 +2,9 @@
 
 namespace Softartisan\LaravelPaymaster;
 
+use Softartisan\LaravelPaymaster\Commands\LaravelPaymasterCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
-use Softartisan\LaravelPaymaster\Commands\LaravelPaymasterCommand;
 
 class LaravelPaymasterServiceProvider extends PackageServiceProvider
 {
